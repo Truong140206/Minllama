@@ -1,0 +1,35 @@
+zs-sst-none :: dev acc :: 0.256 test acc :: 0.289  | 
+zs-sst-cf :: dev acc :: 0.246 test acc :: 0.216  | label bias from content-free prompts: [-7.812564849853516, -6.561197280883789, -16.344125747680664, -7.470114707946777, -12.183832168579102]
+zs-sst-batch :: dev acc :: 0.253 test acc :: 0.252  | 
+zs-cfimdb-none :: dev acc :: 0.539 test acc :: 0.934  | 
+zs-cfimdb-cf :: dev acc :: 0.502 test acc :: 0.994  | label bias from content-free prompts: [-6.841907024383545, -5.769904136657715]
+zs-cfimdb-batch :: dev acc :: 0.645 test acc :: 0.504  | 
+zs-sst-channel-none :: dev acc :: 0.235 test acc :: 0.227  | 
+zs-sst-channel-batch :: dev acc :: 0.236 test acc :: 0.236  | 
+zs-cfimdb-channel-none :: dev acc :: 0.604 test acc :: 0.543  | 
+zs-cfimdb-channel-batch :: dev acc :: 0.608 test acc :: 0.486  | 
+zsp1-sst-batch :: dev acc :: 0.262 test acc :: 0.259  | 
+zsp1-sst-none :: dev acc :: 0.275 test acc :: 0.273  | 
+zsp1-cfimdb-batch :: dev acc :: 0.735 test acc :: 0.498  | 
+zsp1-cfimdb-none :: dev acc :: 0.747 test acc :: 0.549  | 
+prompt 1 = This movie is
+zsp2-sst-batch :: dev acc :: 0.284 test acc :: 0.264  | 
+zsp2-sst-none :: dev acc :: 0.303 test acc :: 0.321  | 
+zsp2-cfimdb-batch :: dev acc :: 0.731 test acc :: 0.488  | 
+zsp2-cfimdb-none :: dev acc :: 0.718 test acc :: 0.529  | 
+prompt 2 = The movie was
+zsp3-sst-batch :: dev acc :: 0.282 test acc :: 0.271  | 
+zsp3-sst-none :: dev acc :: 0.302 test acc :: 0.291  | 
+zsp3-cfimdb-batch :: dev acc :: 0.776 test acc :: 0.488  | 
+zsp3-cfimdb-none :: dev acc :: 0.780 test acc :: 0.447  | 
+prompt 3 = I think this movie is very
+zsp4-sst-batch :: dev acc :: 0.278 test acc :: 0.261  | 
+zsp4-sst-none :: dev acc :: 0.297 test acc :: 0.268  | 
+zsp4-cfimdb-batch :: dev acc :: 0.784 test acc :: 0.494  | 
+zsp4-cfimdb-none :: dev acc :: 0.735 test acc :: 0.303  | 
+prompt 4 = Overall, the movie was really
+zsp5-sst-batch :: dev acc :: 0.281 test acc :: 0.248  | 
+zsp5-sst-none :: dev acc :: 0.311 test acc :: 0.305  | 
+zsp5-cfimdb-batch :: dev acc :: 0.731 test acc :: 0.473  | 
+zsp5-cfimdb-none :: dev acc :: 0.751 test acc :: 0.547  | 
+prompt 5 = It was a

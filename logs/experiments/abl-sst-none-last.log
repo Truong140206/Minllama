@@ -1,0 +1,26 @@
+args: {'mode': 'finetune', 'train': 'data/sst-train.txt', 'dev': 'data/sst-dev.txt', 'test': 'data/sst-test.txt', 'label_names': 'data/sst-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'dev_out': 'out/abl-sst-none-last-dev.txt', 'test_out': 'out/abl-sst-none-last-test.txt', 'use_gpu': True, 'no_tqdm': True, 'seed': 1337, 'num_seeds': 3, 'pooling': 'last', 'attention': 'none', 'hidden_dropout_prob': 0.3, 'llama_dropout': 0.0, 'epochs': 5, 'batch_size': 80, 'eval_batch_size': 64, 'lr': 2e-05, 'head_lr': 2e-05, 'weight_decay': 0.0, 'warmup_ratio': 0.0, 'max_grad_norm': 1.0, 'label_smoothing': 0.0, 'rdrop_alpha': 0.0, 'lm_epochs': 0, 'lm_files': None, 'lm_lr': 0.0001, 'lm_batch_size': 32, 'lm_block_size': 256, 'init_from': None, 'save_llama': None, 'zs_method': 'direct', 'calibration': 'content_free', 'prompt_suffix': None, 'channel_template': 'This movie is {label}.'}
+load 8544 data from data/sst-train.txt
+load 1101 data from data/sst-dev.txt
+load 2210 data from data/sst-test.txt
+seed 1337 epoch 0: train loss :: 1.830, dev acc :: 0.282
+seed 1337 epoch 1: train loss :: 1.554, dev acc :: 0.364
+seed 1337 epoch 2: train loss :: 1.356, dev acc :: 0.396
+seed 1337 epoch 3: train loss :: 1.178, dev acc :: 0.402
+seed 1337 epoch 4: train loss :: 1.042, dev acc :: 0.420
+seed 1337: best dev acc :: 0.420 (epoch 4)
+seed 1338 epoch 0: train loss :: 1.896, dev acc :: 0.302
+seed 1338 epoch 1: train loss :: 1.638, dev acc :: 0.352
+seed 1338 epoch 2: train loss :: 1.406, dev acc :: 0.409
+seed 1338 epoch 3: train loss :: 1.203, dev acc :: 0.403
+seed 1338 epoch 4: train loss :: 1.031, dev acc :: 0.406
+seed 1338: best dev acc :: 0.409 (epoch 2)
+seed 1339 epoch 0: train loss :: 1.915, dev acc :: 0.297
+seed 1339 epoch 1: train loss :: 1.650, dev acc :: 0.374
+seed 1339 epoch 2: train loss :: 1.433, dev acc :: 0.408
+seed 1339 epoch 3: train loss :: 1.249, dev acc :: 0.414
+seed 1339 epoch 4: train loss :: 1.099, dev acc :: 0.411
+seed 1339: best dev acc :: 0.414 (epoch 3)
+single models: dev acc :: 0.414 (0.004), test acc :: 0.427 (0.002)
+dev acc :: 0.432
+test acc :: 0.440
+total time :: 45s

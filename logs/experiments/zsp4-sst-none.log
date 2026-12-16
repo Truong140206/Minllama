@@ -1,0 +1,8 @@
+args: {'mode': 'zeroshot', 'train': 'data/sst-train.txt', 'dev': 'data/sst-dev.txt', 'test': 'data/sst-test.txt', 'label_names': 'data/sst-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'dev_out': 'out/zsp4-sst-none-dev.txt', 'test_out': 'out/zsp4-sst-none-test.txt', 'use_gpu': True, 'no_tqdm': True, 'seed': 1337, 'num_seeds': 1, 'pooling': 'last', 'attention': 'causal', 'hidden_dropout_prob': 0.3, 'llama_dropout': 0.0, 'epochs': 5, 'batch_size': 32, 'eval_batch_size': 64, 'lr': 2e-05, 'head_lr': 0.001, 'weight_decay': 0.0, 'warmup_ratio': 0.1, 'max_grad_norm': 1.0, 'label_smoothing': 0.0, 'rdrop_alpha': 0.0, 'lm_epochs': 0, 'lm_files': None, 'lm_lr': 0.0001, 'lm_batch_size': 32, 'lm_block_size': 256, 'init_from': None, 'save_llama': None, 'zs_method': 'direct', 'calibration': 'none', 'prompt_suffix': 'Overall, the movie was really', 'channel_template': 'This movie is {label}.'}
+load 8544 data from data/sst-train.txt
+prompt suffix: 'Overall, the movie was really'
+load 1101 data from data/sst-dev.txt
+load 2210 data from data/sst-test.txt
+dev acc :: 0.297
+test acc :: 0.268
+total time :: 26s

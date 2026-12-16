@@ -1,0 +1,18 @@
+args: {'mode': 'finetune', 'train': 'data/sst-train.txt', 'dev': 'data/sst-dev.txt', 'test': 'data/sst-test.txt', 'label_names': 'data/sst-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'dev_out': 'out/sst-M-tapt3-both-dev.txt', 'test_out': 'out/sst-M-tapt3-both-test.txt', 'use_gpu': True, 'no_tqdm': True, 'seed': 1337, 'num_seeds': 1, 'pooling': 'last', 'attention': 'causal', 'hidden_dropout_prob': 0.3, 'llama_dropout': 0.0, 'epochs': 5, 'batch_size': 32, 'eval_batch_size': 64, 'lr': 5e-05, 'head_lr': 0.001, 'weight_decay': 0.0, 'warmup_ratio': 0.1, 'max_grad_norm': 1.0, 'label_smoothing': 0.0, 'rdrop_alpha': 0.0, 'lm_epochs': 3, 'lm_files': ['data/sst-train.txt', 'data/cfimdb-train.txt'], 'lm_lr': 0.0001, 'lm_batch_size': 32, 'lm_block_size': 256, 'init_from': None, 'save_llama': None, 'zs_method': 'direct', 'calibration': 'content_free', 'prompt_suffix': None, 'channel_template': 'This movie is {label}.'}
+load 8544 data from data/sst-train.txt
+load 1101 data from data/sst-dev.txt
+load 2210 data from data/sst-test.txt
+continued pretraining on 10251 texts (10853 blocks) from ['data/sst-train.txt', 'data/cfimdb-train.txt']
+lm epoch 0: train loss :: 5.223
+lm epoch 1: train loss :: 4.076
+lm epoch 2: train loss :: 3.491
+seed 1337 epoch 0: train loss :: 1.853, dev acc :: 0.446
+seed 1337 epoch 1: train loss :: 1.042, dev acc :: 0.446
+seed 1337 epoch 2: train loss :: 0.414, dev acc :: 0.461
+seed 1337 epoch 3: train loss :: 0.096, dev acc :: 0.447
+seed 1337 epoch 4: train loss :: 0.012, dev acc :: 0.461
+seed 1337: best dev acc :: 0.461 (epoch 2)
+single models: dev acc :: 0.461 (0.000), test acc :: 0.457 (0.000)
+dev acc :: 0.461
+test acc :: 0.457
+total time :: 2709s

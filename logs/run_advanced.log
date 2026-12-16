@@ -1,0 +1,100 @@
+args: {'mode': 'finetune', 'train': 'data/sst-train.txt', 'dev': 'data/sst-dev.txt', 'test': 'data/sst-test.txt', 'label_names': 'data/sst-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'dev_out': 'sst-dev-advanced-output.txt', 'test_out': 'sst-test-advanced-output.txt', 'use_gpu': True, 'no_tqdm': False, 'seed': 1337, 'num_seeds': 5, 'pooling': 'last', 'attention': 'causal', 'hidden_dropout_prob': 0.3, 'llama_dropout': 0.1, 'epochs': 5, 'batch_size': 32, 'eval_batch_size': 64, 'lr': 5e-05, 'head_lr': 0.001, 'weight_decay': 0.0, 'warmup_ratio': 0.1, 'max_grad_norm': 1.0, 'label_smoothing': 0.0, 'rdrop_alpha': 1.0, 'lm_epochs': 3, 'lm_files': ['data/sst-train.txt', 'data/cfimdb-train.txt'], 'lm_lr': 0.0001, 'lm_batch_size': 32, 'lm_block_size': 256, 'init_from': None, 'save_llama': None, 'zs_method': 'direct', 'calibration': 'none', 'prompt_suffix': None, 'channel_template': 'This movie is {label}.'}
+load 8544 data from data/sst-train.txt
+load 1101 data from data/sst-dev.txt
+load 2210 data from data/sst-test.txt
+continued pretraining on 10251 texts (10853 blocks) from ['data/sst-train.txt', 'data/cfimdb-train.txt']
+lm epoch 0: train loss :: 5.713
+lm epoch 1: train loss :: 4.639
+lm epoch 2: train loss :: 4.348
+seed 1337 epoch 0: train loss :: 2.034, dev acc :: 0.426
+seed 1337 epoch 1: train loss :: 1.252, dev acc :: 0.450
+seed 1337 epoch 2: train loss :: 1.013, dev acc :: 0.460
+seed 1337 epoch 3: train loss :: 0.810, dev acc :: 0.474
+seed 1337 epoch 4: train loss :: 0.659, dev acc :: 0.459
+seed 1337: best dev acc :: 0.474 (epoch 3)
+seed 1338 epoch 0: train loss :: 2.043, dev acc :: 0.429
+seed 1338 epoch 1: train loss :: 1.254, dev acc :: 0.466
+seed 1338 epoch 2: train loss :: 1.012, dev acc :: 0.470
+seed 1338 epoch 3: train loss :: 0.800, dev acc :: 0.458
+seed 1338 epoch 4: train loss :: 0.653, dev acc :: 0.445
+seed 1338: best dev acc :: 0.470 (epoch 2)
+seed 1339 epoch 0: train loss :: 2.129, dev acc :: 0.427
+seed 1339 epoch 1: train loss :: 1.253, dev acc :: 0.463
+seed 1339 epoch 2: train loss :: 1.016, dev acc :: 0.456
+seed 1339 epoch 3: train loss :: 0.815, dev acc :: 0.465
+seed 1339 epoch 4: train loss :: 0.657, dev acc :: 0.464
+seed 1339: best dev acc :: 0.465 (epoch 3)
+seed 1340 epoch 0: train loss :: 2.060, dev acc :: 0.432
+seed 1340 epoch 1: train loss :: 1.241, dev acc :: 0.446
+seed 1340 epoch 2: train loss :: 1.005, dev acc :: 0.459
+seed 1340 epoch 3: train loss :: 0.804, dev acc :: 0.459
+seed 1340 epoch 4: train loss :: 0.655, dev acc :: 0.445
+seed 1340: best dev acc :: 0.459 (epoch 2)
+seed 1341 epoch 0: train loss :: 1.961, dev acc :: 0.446
+seed 1341 epoch 1: train loss :: 1.250, dev acc :: 0.445
+seed 1341 epoch 2: train loss :: 1.013, dev acc :: 0.453
+seed 1341 epoch 3: train loss :: 0.809, dev acc :: 0.456
+seed 1341 epoch 4: train loss :: 0.654, dev acc :: 0.455
+seed 1341: best dev acc :: 0.456 (epoch 3)
+single models: dev acc :: 0.465 (0.007), test acc :: 0.493 (0.006)
+dev acc :: 0.470
+test acc :: 0.505
+total time :: 277s
+args: {'mode': 'finetune', 'train': 'data/cfimdb-train.txt', 'dev': 'data/cfimdb-dev.txt', 'test': 'data/cfimdb-test.txt', 'label_names': 'data/sst-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'dev_out': 'cfimdb-dev-advanced-output.txt', 'test_out': 'cfimdb-test-advanced-output.txt', 'use_gpu': True, 'no_tqdm': False, 'seed': 1337, 'num_seeds': 5, 'pooling': 'last', 'attention': 'causal', 'hidden_dropout_prob': 0.3, 'llama_dropout': 0.0, 'epochs': 5, 'batch_size': 8, 'eval_batch_size': 16, 'lr': 2e-05, 'head_lr': 0.001, 'weight_decay': 0.0, 'warmup_ratio': 0.1, 'max_grad_norm': 1.0, 'label_smoothing': 0.0, 'rdrop_alpha': 0.0, 'lm_epochs': 3, 'lm_files': ['data/sst-train.txt', 'data/cfimdb-train.txt'], 'lm_lr': 0.0001, 'lm_batch_size': 32, 'lm_block_size': 256, 'init_from': None, 'save_llama': None, 'zs_method': 'direct', 'calibration': 'none', 'prompt_suffix': None, 'channel_template': 'This movie is {label}.'}
+load 1707 data from data/cfimdb-train.txt
+load 245 data from data/cfimdb-dev.txt
+load 488 data from data/cfimdb-test.txt
+continued pretraining on 10251 texts (10853 blocks) from ['data/sst-train.txt', 'data/cfimdb-train.txt']
+lm epoch 0: train loss :: 5.223
+lm epoch 1: train loss :: 4.076
+lm epoch 2: train loss :: 3.491
+seed 1337 epoch 0: train loss :: 0.679, dev acc :: 0.898
+seed 1337 epoch 1: train loss :: 0.277, dev acc :: 0.935
+seed 1337 epoch 2: train loss :: 0.044, dev acc :: 0.947
+seed 1337 epoch 3: train loss :: 0.003, dev acc :: 0.947
+seed 1337 epoch 4: train loss :: 0.000, dev acc :: 0.943
+seed 1337: best dev acc :: 0.947 (epoch 2)
+seed 1338 epoch 0: train loss :: 0.795, dev acc :: 0.935
+seed 1338 epoch 1: train loss :: 0.225, dev acc :: 0.918
+seed 1338 epoch 2: train loss :: 0.030, dev acc :: 0.971
+seed 1338 epoch 3: train loss :: 0.000, dev acc :: 0.971
+seed 1338 epoch 4: train loss :: 0.000, dev acc :: 0.971
+seed 1338: best dev acc :: 0.971 (epoch 2)
+seed 1339 epoch 0: train loss :: 0.577, dev acc :: 0.714
+seed 1339 epoch 1: train loss :: 0.199, dev acc :: 0.927
+seed 1339 epoch 2: train loss :: 0.031, dev acc :: 0.939
+seed 1339 epoch 3: train loss :: 0.003, dev acc :: 0.951
+seed 1339 epoch 4: train loss :: 0.000, dev acc :: 0.951
+seed 1339: best dev acc :: 0.951 (epoch 3)
+seed 1340 epoch 0: train loss :: 0.738, dev acc :: 0.931
+seed 1340 epoch 1: train loss :: 0.208, dev acc :: 0.918
+seed 1340 epoch 2: train loss :: 0.052, dev acc :: 0.943
+seed 1340 epoch 3: train loss :: 0.007, dev acc :: 0.939
+seed 1340 epoch 4: train loss :: 0.000, dev acc :: 0.939
+seed 1340: best dev acc :: 0.943 (epoch 2)
+seed 1341 epoch 0: train loss :: 0.692, dev acc :: 0.906
+seed 1341 epoch 1: train loss :: 0.228, dev acc :: 0.939
+seed 1341 epoch 2: train loss :: 0.033, dev acc :: 0.927
+seed 1341 epoch 3: train loss :: 0.003, dev acc :: 0.939
+seed 1341 epoch 4: train loss :: 0.000, dev acc :: 0.939
+seed 1341: best dev acc :: 0.939 (epoch 1)
+single models: dev acc :: 0.950 (0.011), test acc :: 0.491 (0.009)
+dev acc :: 0.959
+test acc :: 0.488
+total time :: 191s
+args: {'mode': 'zeroshot', 'train': 'data/sst-train.txt', 'dev': 'data/sst-dev.txt', 'test': 'data/sst-test.txt', 'label_names': 'data/sst-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'dev_out': 'logs/sst-dev-zeroshot-output.txt', 'test_out': 'logs/sst-test-zeroshot-output.txt', 'use_gpu': True, 'no_tqdm': False, 'seed': 1337, 'num_seeds': 1, 'pooling': 'last', 'attention': 'causal', 'hidden_dropout_prob': 0.3, 'llama_dropout': 0.0, 'epochs': 5, 'batch_size': 32, 'eval_batch_size': 64, 'lr': 2e-05, 'head_lr': 0.001, 'weight_decay': 0.0, 'warmup_ratio': 0.1, 'max_grad_norm': 1.0, 'label_smoothing': 0.0, 'rdrop_alpha': 0.0, 'lm_epochs': 0, 'lm_files': None, 'lm_lr': 0.0001, 'lm_batch_size': 32, 'lm_block_size': 256, 'init_from': None, 'save_llama': None, 'zs_method': 'direct', 'calibration': 'none', 'prompt_suffix': 'This movie is', 'channel_template': 'This movie is {label}.'}
+load 8544 data from data/sst-train.txt
+prompt suffix: 'This movie is'
+load 1101 data from data/sst-dev.txt
+load 2210 data from data/sst-test.txt
+dev acc :: 0.275
+test acc :: 0.273
+total time :: 1s
+args: {'mode': 'zeroshot', 'train': 'data/cfimdb-train.txt', 'dev': 'data/cfimdb-dev.txt', 'test': 'data/cfimdb-test.txt', 'label_names': 'data/cfimdb-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'dev_out': 'logs/cfimdb-dev-zeroshot-output.txt', 'test_out': 'logs/cfimdb-test-zeroshot-output.txt', 'use_gpu': True, 'no_tqdm': False, 'seed': 1337, 'num_seeds': 1, 'pooling': 'last', 'attention': 'causal', 'hidden_dropout_prob': 0.3, 'llama_dropout': 0.0, 'epochs': 5, 'batch_size': 32, 'eval_batch_size': 64, 'lr': 2e-05, 'head_lr': 0.001, 'weight_decay': 0.0, 'warmup_ratio': 0.1, 'max_grad_norm': 1.0, 'label_smoothing': 0.0, 'rdrop_alpha': 0.0, 'lm_epochs': 0, 'lm_files': None, 'lm_lr': 0.0001, 'lm_batch_size': 32, 'lm_block_size': 256, 'init_from': None, 'save_llama': None, 'zs_method': 'direct', 'calibration': 'none', 'prompt_suffix': 'This movie is', 'channel_template': 'This movie is {label}.'}
+load 1707 data from data/cfimdb-train.txt
+prompt suffix: 'This movie is'
+load 245 data from data/cfimdb-dev.txt
+load 488 data from data/cfimdb-test.txt
+dev acc :: 0.747
+test acc :: 0.549
+total time :: 2s

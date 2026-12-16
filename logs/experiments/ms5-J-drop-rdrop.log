@@ -1,0 +1,39 @@
+args: {'mode': 'finetune', 'train': 'data/sst-train.txt', 'dev': 'data/sst-dev.txt', 'test': 'data/sst-test.txt', 'label_names': 'data/sst-label-mapping.json', 'pretrained_model_path': 'stories42M.pt', 'max_sentence_len': None, 'dev_out': 'final/sst-dev-advanced-output.txt', 'test_out': 'final/sst-test-advanced-output.txt', 'use_gpu': True, 'no_tqdm': True, 'seed': 1337, 'num_seeds': 5, 'pooling': 'last', 'attention': 'causal', 'hidden_dropout_prob': 0.3, 'llama_dropout': 0.1, 'epochs': 5, 'batch_size': 32, 'eval_batch_size': 64, 'lr': 5e-05, 'head_lr': 0.001, 'weight_decay': 0.0, 'warmup_ratio': 0.1, 'max_grad_norm': 1.0, 'label_smoothing': 0.0, 'rdrop_alpha': 1.0, 'lm_epochs': 0, 'lm_files': None, 'lm_lr': 0.0001, 'lm_batch_size': 32, 'lm_block_size': 256, 'init_from': None, 'save_llama': 'final/sst-llama.pt', 'zs_method': 'direct', 'calibration': 'content_free', 'prompt_suffix': None, 'channel_template': 'This movie is {label}.'}
+load 8544 data from data/sst-train.txt
+load 1101 data from data/sst-dev.txt
+load 2210 data from data/sst-test.txt
+seed 1337 epoch 0: train loss :: 2.419, dev acc :: 0.383
+seed 1337 epoch 1: train loss :: 1.383, dev acc :: 0.421
+seed 1337 epoch 2: train loss :: 1.174, dev acc :: 0.437
+seed 1337 epoch 3: train loss :: 1.000, dev acc :: 0.442
+seed 1337 epoch 4: train loss :: 0.862, dev acc :: 0.453
+seed 1337: best dev acc :: 0.453 (epoch 4)
+save llama weights to final/sst-llama.pt
+seed 1338 epoch 0: train loss :: 2.343, dev acc :: 0.352
+seed 1338 epoch 1: train loss :: 1.374, dev acc :: 0.431
+seed 1338 epoch 2: train loss :: 1.162, dev acc :: 0.468
+seed 1338 epoch 3: train loss :: 0.985, dev acc :: 0.455
+seed 1338 epoch 4: train loss :: 0.848, dev acc :: 0.462
+seed 1338: best dev acc :: 0.468 (epoch 2)
+seed 1339 epoch 0: train loss :: 2.396, dev acc :: 0.370
+seed 1339 epoch 1: train loss :: 1.376, dev acc :: 0.418
+seed 1339 epoch 2: train loss :: 1.166, dev acc :: 0.435
+seed 1339 epoch 3: train loss :: 0.993, dev acc :: 0.455
+seed 1339 epoch 4: train loss :: 0.855, dev acc :: 0.449
+seed 1339: best dev acc :: 0.455 (epoch 3)
+seed 1340 epoch 0: train loss :: 2.471, dev acc :: 0.388
+seed 1340 epoch 1: train loss :: 1.363, dev acc :: 0.432
+seed 1340 epoch 2: train loss :: 1.160, dev acc :: 0.428
+seed 1340 epoch 3: train loss :: 0.986, dev acc :: 0.450
+seed 1340 epoch 4: train loss :: 0.856, dev acc :: 0.459
+seed 1340: best dev acc :: 0.459 (epoch 4)
+seed 1341 epoch 0: train loss :: 2.297, dev acc :: 0.405
+seed 1341 epoch 1: train loss :: 1.372, dev acc :: 0.426
+seed 1341 epoch 2: train loss :: 1.162, dev acc :: 0.441
+seed 1341 epoch 3: train loss :: 0.983, dev acc :: 0.456
+seed 1341 epoch 4: train loss :: 0.854, dev acc :: 0.455
+seed 1341: best dev acc :: 0.456 (epoch 3)
+single models: dev acc :: 0.458 (0.005), test acc :: 0.477 (0.005)
+dev acc :: 0.464
+test acc :: 0.488
+total time :: 1747s
