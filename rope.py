@@ -50,8 +50,6 @@ def apply_rotary_emb(
 
     _, seqlen, _, _ = query.shape
     device = query.device
-    # todo
-    #
     # Please refer to slide 22 in https://phontron.com/class/anlp2024/assets/slides/anlp-05-transformers.pdf
     # and Section 3 in https://arxiv.org/abs/2104.09864.
 
@@ -64,12 +62,23 @@ def apply_rotary_emb(
     # First, compute the trigonometric values in the second and fourth columns in
     # slide 22 (linked above).
 
+    # theta_i = theta^(-2i/d) for i = 0 .. d/2 - 1, one frequency for each pair of dimensions
+    freqs = 1.0 / (theta ** (torch.arange(0, head_dim, 2, device=device).float() / head_dim))
+    positions = torch.arange(seqlen, device=device).float()
+    angles = torch.outer(positions, freqs)  # (seqlen, head_dim // 2), entry (m, i) = m * theta_i
+    cos = reshape_for_broadcast(torch.cos(angles), query_real)
+    sin = reshape_for_broadcast(torch.sin(angles), query_real)
+
     # Then, combine these trigonometric values with the tensors query_real, query_imag,
     # key_real, and key_imag.
+    # (a + ib) * (cos + i sin) = (a cos - b sin) + i (a sin + b cos)
+    query_rot_real = query_real * cos - query_imag * sin
+    query_rot_imag = query_real * sin + query_imag * cos
+    key_rot_real = key_real * cos - key_imag * sin
+    key_rot_imag = key_real * sin + key_imag * cos
 
-    raise NotImplementedError
-
-    query_out = None
-    key_out = None
+    # put the pairs back next to each other: (..., head_dim // 2, 2) -> (..., head_dim)
+    query_out = torch.stack((query_rot_real, query_rot_imag), dim=-1).flatten(-2).type_as(query)
+    key_out = torch.stack((key_rot_real, key_rot_imag), dim=-1).flatten(-2).type_as(key)
     # Return the rotary position embeddings for the query and key tensors
     return query_out, key_out
